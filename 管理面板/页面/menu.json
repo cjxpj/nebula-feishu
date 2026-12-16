@@ -1,0 +1,8 @@
+{
+  "title": "飞书",
+  "icon": "Robot",
+  "group": "设置",
+  "parent": "对接机器人",
+  "order": 6,
+  "page": "index.html"
+}
