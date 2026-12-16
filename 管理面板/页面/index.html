@@ -1,51 +1,102 @@
 <style>
   *{box-sizing:border-box}
-  body{margin:0;padding:20px 24px;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--nb-fg);background:var(--nb-bg-page)}
-  .card{max-width:760px;padding:20px 24px;background:var(--nb-bg);border:1px solid var(--nb-border);border-radius:10px}
-  h3{margin:0 0 18px;font-size:16px;font-weight:600}
-  .field{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
-  .field>label{width:110px;padding-top:6px;text-align:right;color:var(--nb-fg-regular);flex-shrink:0}
-  .ctrl{flex:1;min-width:0}
-  input{width:100%;padding:8px 10px;border:1px solid var(--nb-border);border-radius:6px;background:var(--nb-bg-overlay);color:var(--nb-fg);font:inherit;outline:none}
-  input:focus{border-color:var(--nb-accent)}
-  .btn{padding:7px 14px;border:1px solid var(--nb-border);border-radius:6px;background:var(--nb-bg);color:var(--nb-fg);font:inherit;cursor:pointer}
-  .btn.primary{border-color:var(--nb-accent);background:var(--nb-accent);color:#fff}
-  .btn:disabled{opacity:.55;cursor:not-allowed}
-  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
-  .sw{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
-  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:6px;background:var(--nb-bg-overlay);border:1px solid var(--nb-border);box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:99;display:none;max-width:90%}
+  html,body{min-height:100%}
+  body{margin:0;min-height:100vh;padding:22px 26px;display:flex;flex-direction:column;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--nb-fg);background:var(--nb-bg-page);position:relative;overflow-x:hidden}
+  .orb{position:fixed;border-radius:50%;filter:blur(72px);opacity:.14;pointer-events:none;z-index:0;will-change:transform}
+  .orb.a{width:360px;height:360px;right:-90px;top:-120px;background:var(--nb-accent);animation:floatA 16s ease-in-out infinite alternate}
+  .orb.b{width:300px;height:300px;left:-100px;bottom:-120px;background:var(--nb-success);animation:floatB 19s ease-in-out infinite alternate}
+  @keyframes floatA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-56px,44px,0) scale(1.12)}}
+  @keyframes floatB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(52px,-36px,0) scale(1.1)}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pop{0%{opacity:0;transform:scale(.86)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+  @keyframes glow{0%,100%{box-shadow:0 10px 22px -10px #3370ff}50%{box-shadow:0 14px 30px -8px #00c2ff}}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  .shell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:16px;animation:rise .4s cubic-bezier(.22,1,.36,1) both}
+  .head{display:flex;align-items:center;gap:12px;padding:2px 2px 0}
+  .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3370ff,#00c2ff);animation:pop .5s .05s cubic-bezier(.22,1.4,.36,1) both,glow 3.6s 1s ease-in-out infinite}
+  .head-text h3{margin:0;font-size:17px;font-weight:650;letter-spacing:.2px}
+  .head-text p{margin:1px 0 0;font-size:12px;color:var(--nb-muted)}
+  .board{flex:1;display:flex;flex-direction:column;gap:16px}
+  .grid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-content:start}
+  .field{display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px 16px;border-radius:13px;background:var(--nb-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 26px -22px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+  .field:nth-child(1){animation-delay:.04s}
+  .field:nth-child(2){animation-delay:.08s}
+  .field:nth-child(3){animation-delay:.12s}
+  .field:nth-child(4){animation-delay:.16s}
+  .field:nth-child(5){animation-delay:.2s}
+  .field:nth-child(6){animation-delay:.24s}
+  .field:nth-child(n+7){animation-delay:.28s}
+  .field:hover,.field:focus-within{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(0,0,0,.32)}
+  .field>label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--nb-fg-regular);letter-spacing:.2px}
+  .field>label::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--nb-accent);opacity:.85}
+  .ctrl{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  input[type=text],input[type=password]{width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;outline:none;transition:background .2s,border-color .2s,box-shadow .2s}
+  input::placeholder{color:var(--nb-muted);opacity:.75}
+  input[type=text]:hover,input[type=password]:hover{border-color:var(--nb-border)}
+  input[type=text]:focus,input[type=password]:focus{background:var(--nb-bg-overlay);border-color:var(--nb-accent);box-shadow:0 0 0 3px rgba(64,158,255,.16)}
+  .sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;font-size:13.5px;width:fit-content}
+  .sw input{appearance:none;-webkit-appearance:none;flex:none;width:42px;height:24px;margin:0;padding:0;border:0;border-radius:999px;background:var(--nb-border);position:relative;cursor:pointer;transition:background .25s;outline:none}
+  .sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+  .sw input:checked{background:var(--nb-accent)}
+  .sw input:checked::after{transform:translateX(18px)}
+  .sw input:focus-visible{box-shadow:0 0 0 3px rgba(64,158,255,.2)}
+  .actions{display:flex;gap:12px;justify-content:flex-end;margin-top:auto;padding-top:2px;animation:rise .45s .32s both}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border:0;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background .2s,opacity .2s}
+  .btn:hover:not(:disabled){transform:translateY(-1px);background:var(--nb-border);box-shadow:0 8px 18px -12px rgba(0,0,0,.35)}
+  .btn.primary{border:0;background:var(--nb-accent);color:#fff;box-shadow:0 8px 18px -10px var(--nb-accent)}
+  .btn.primary::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.35) 50%,transparent 75%);transform:translateX(-120%);transition:transform .65s ease}
+  .btn.primary:hover:not(:disabled){background:var(--nb-accent);filter:brightness(1.06);box-shadow:0 12px 24px -10px var(--nb-accent)}
+  .btn.primary:hover:not(:disabled)::before{transform:translateX(120%)}
+  .btn:active:not(:disabled){transform:translateY(0) scale(.97)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:9px 18px;border-radius:10px;background:var(--nb-bg-overlay);box-shadow:0 12px 32px -12px rgba(0,0,0,.35);z-index:99;display:none;max-width:90%;animation:toastIn .28s cubic-bezier(.22,1,.36,1)}
   .toast.err{color:var(--nb-danger)}
-  @media(max-width:700px){.field{flex-direction:column;gap:4px}.field>label{width:auto;padding-top:0;text-align:left}.actions .btn{flex:1}}
+  @media(max-width:700px){body{padding:14px}.actions .btn{flex:1}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
-<div class="card">
-  <h3>飞书机器人</h3>
-  <div class="field">
-    <label>启用</label>
-    <div class="ctrl"><label class="sw"><input id="open" type="checkbox" style="width:auto"> 开启机器人</label></div>
+<div class="orb a"></div>
+<div class="orb b"></div>
+<div class="shell">
+  <div class="head">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3.5"/><path d="M12 7V4.5M8.5 12.5h.01M15.5 12.5h.01M9.5 15.8h5"/></svg>
+    </div>
+    <div class="head-text">
+      <h3>飞书机器人</h3>
+      <p>事件回调对接配置</p>
+    </div>
   </div>
-  <div class="field">
-    <label>词库</label>
-    <div class="ctrl"><input id="dic" type="text" placeholder="private/bot/feishu"></div>
-  </div>
-  <div class="field">
-    <label>访问路径</label>
-    <div class="ctrl"><input id="path" type="text" placeholder="feishu-bot"></div>
-  </div>
-  <div class="field">
-    <label>APPID</label>
-    <div class="ctrl"><input id="appid" type="text" placeholder="cli_xxx"></div>
-  </div>
-  <div class="field">
-    <label>密钥</label>
-    <div class="ctrl"><input id="secret" type="password" placeholder="xxx" autocomplete="off"></div>
-  </div>
-  <div class="field">
-    <label>调试打印</label>
-    <div class="ctrl"><label class="sw"><input id="debug" type="checkbox" style="width:auto"> 开启调试打印</label></div>
-  </div>
-  <div class="actions">
-    <button id="sandbox" class="btn" type="button">沙箱测试</button>
-    <button id="save" class="btn primary" type="button">保存配置</button>
+  <div class="board">
+    <div class="grid">
+      <div class="field">
+        <label>启用</label>
+        <div class="ctrl"><label class="sw"><input id="open" type="checkbox"><span>开启机器人</span></label></div>
+      </div>
+      <div class="field">
+        <label>词库</label>
+        <div class="ctrl"><input id="dic" type="text" placeholder="private/bot/feishu"></div>
+      </div>
+      <div class="field">
+        <label>访问路径</label>
+        <div class="ctrl"><input id="path" type="text" placeholder="feishu-bot"></div>
+      </div>
+      <div class="field">
+        <label>APPID</label>
+        <div class="ctrl"><input id="appid" type="text" placeholder="cli_xxx"></div>
+      </div>
+      <div class="field">
+        <label>密钥</label>
+        <div class="ctrl"><input id="secret" type="password" placeholder="xxx" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label>调试打印</label>
+        <div class="ctrl"><label class="sw"><input id="debug" type="checkbox"><span>开启调试打印</span></label></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="sandbox" class="btn" type="button">沙箱测试</button>
+      <button id="save" class="btn primary" type="button">保存配置</button>
+    </div>
   </div>
 </div>
 <div id="toast" class="toast"></div>
