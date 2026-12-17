@@ -53,7 +53,7 @@
 如果:%收%!=
     体.receive_id::%收%
 如果尾
-$飞书.发送 POST %径% %体% $"
+$飞书.发送 POST %径% %体%$
 
 [函数:飞书]群单发 会话 文本
 $飞书.文本投递 %会话% %文本% /im/v1/messages?receive_id_type=chat_id$
