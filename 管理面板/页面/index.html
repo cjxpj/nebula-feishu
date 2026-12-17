@@ -8,17 +8,12 @@
   @keyframes floatA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-56px,44px,0) scale(1.12)}}
   @keyframes floatB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(52px,-36px,0) scale(1.1)}}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes pop{0%{opacity:0;transform:scale(.86)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
-  @keyframes glow{0%,100%{box-shadow:0 10px 22px -10px #3370ff}50%{box-shadow:0 14px 30px -8px #00c2ff}}
   @keyframes toastIn{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-  .shell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;gap:16px;animation:rise .4s cubic-bezier(.22,1,.36,1) both}
-  .head{display:flex;align-items:center;gap:12px;padding:2px 2px 0}
-  .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#3370ff,#00c2ff);animation:pop .5s .05s cubic-bezier(.22,1.4,.36,1) both,glow 3.6s 1s ease-in-out infinite}
-  .head-text h3{margin:0;font-size:17px;font-weight:650;letter-spacing:.2px}
-  .head-text p{margin:1px 0 0;font-size:12px;color:var(--nb-muted)}
-  .board{flex:1;display:flex;flex-direction:column;gap:16px}
-  .grid{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-content:start}
-  .field{display:flex;flex-direction:column;gap:8px;min-width:0;padding:14px 16px;border-radius:13px;background:var(--nb-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 26px -22px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+  .shell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;animation:rise .4s cubic-bezier(.22,1,.36,1) both}
+  .topbar{position:absolute;top:0;right:0;z-index:2;animation:rise .45s .04s cubic-bezier(.22,1,.36,1) both}
+  .board{width:100%;max-width:520px;display:flex;flex-direction:column;gap:20px}
+  .grid{display:flex;flex-direction:column;gap:16px}
+  .field{display:flex;flex-direction:column;gap:8px;min-width:0;animation:rise .45s cubic-bezier(.22,1,.36,1) both}
   .field:nth-child(1){animation-delay:.04s}
   .field:nth-child(2){animation-delay:.08s}
   .field:nth-child(3){animation-delay:.12s}
@@ -26,7 +21,6 @@
   .field:nth-child(5){animation-delay:.2s}
   .field:nth-child(6){animation-delay:.24s}
   .field:nth-child(n+7){animation-delay:.28s}
-  .field:hover,.field:focus-within{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(0,0,0,.32)}
   .field>label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--nb-fg-regular);letter-spacing:.2px}
   .field>label::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--nb-accent);opacity:.85}
   .ctrl{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
@@ -46,7 +40,7 @@
   .sw input:checked + .track .t-on{opacity:1}
   .sw input:checked + .track .t-off{opacity:0}
   .sw input:focus-visible + .track{box-shadow:0 0 0 3px rgba(64,158,255,.2)}
-  .actions{display:flex;gap:12px;justify-content:flex-end;margin-top:auto;padding-top:2px;animation:rise .45s .32s both}
+  .actions{display:flex;gap:12px;justify-content:flex-end;padding-top:2px;animation:rise .45s .32s both}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border:0;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background .2s,opacity .2s}
   .btn:hover:not(:disabled){transform:translateY(-1px);background:var(--nb-border);box-shadow:0 8px 18px -12px rgba(0,0,0,.35)}
   .btn.primary{border:0;background:var(--nb-accent);color:#fff;box-shadow:0 8px 18px -10px var(--nb-accent)}
@@ -57,27 +51,17 @@
   .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
   .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:9px 18px;border-radius:10px;background:var(--nb-bg-overlay);box-shadow:0 12px 32px -12px rgba(0,0,0,.35);z-index:99;display:none;max-width:90%;animation:toastIn .28s cubic-bezier(.22,1,.36,1)}
   .toast.err{color:var(--nb-danger)}
-  @media(max-width:700px){body{padding:14px}.actions .btn{flex:1}}
+  @media(max-width:700px){body{padding:14px}.topbar{top:0;right:0}.actions .btn{flex:1}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <div class="orb a"></div>
 <div class="orb b"></div>
 <div class="shell">
-  <div class="head">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3.5"/><path d="M12 7V4.5M8.5 12.5h.01M15.5 12.5h.01M9.5 15.8h5"/></svg>
-    </div>
-    <div class="head-text">
-      <h3>飞书机器人</h3>
-      <p>事件回调对接配置</p>
-    </div>
+  <div class="topbar">
+    <label class="sw"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
   </div>
   <div class="board">
     <div class="grid">
-      <div class="field">
-        <label>启用</label>
-        <div class="ctrl"><label class="sw"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div>
-      </div>
       <div class="field">
         <label>词库</label>
         <div class="ctrl"><input id="dic" type="text" placeholder="private/bot/feishu"></div>
