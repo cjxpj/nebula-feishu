@@ -21,8 +21,11 @@
     新:%令%
 如果尾
 如果:%新%==
-    体:$JSON设置 {} app_id %号%$
-    体.app_secret:$读配置 %配置文件% 密钥$
+    密:$读配置 %配置文件% 密钥$
+    体:@{
+        app_id:%号%
+        app_secret:%密%
+    }
     回:$访问POST https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal %体% {"Content-Type":"application/json"}$
     新:%回.tenant_access_token%
     秒:%回.expire%
@@ -40,13 +43,17 @@
 如果:%文%==
     返回
 如果尾
-内:$JSON设置 {} text %文%$
-体:$JSON设置 {} msg_type text$
+内:@{
+    text:%文%
+}
+体:@{
+    msg_type::text
+    content::%内%
+}
 如果:%收%!=
     体.receive_id::%收%
 如果尾
-体.content::%内%
-$飞书.发送 POST %径% %体% $
+$飞书.发送 POST %径% %体% $"
 
 [函数:飞书]群单发 会话 文本
 $飞书.文本投递 %会话% %文本% /im/v1/messages?receive_id_type=chat_id$
@@ -70,16 +77,24 @@ $a.发送$
 $a.内容$
 
 [函数:飞书]表情回复 消息ID 表情类型
-内:$JSON设置 {} emoji_type %表情类型%$
-体:$JSON设置 {} reaction_type %内%$
+内:@{
+    emoji_type::%表情类型%
+}
+体:@{
+    reaction_type:%内%
+}
 $飞书.发送 POST /im/v1/messages/%消息ID%/reactions %体% reaction_id$
 
 // 图片投递：<接收者> <image_key> <路径>
 [函数:飞书]图片投递 接收者 图片键 路径
-内:$JSON设置 {} image_key %图片键%$
-体:$JSON设置 {} receive_id %接收者%$
-体.msg_type:image
-体.content::%内%
+内:@{
+    image_key:%图片键%
+}
+体:@{
+    receive_id::%接收者%
+    msg_type::image
+    content::%内%
+}
 $飞书.发送 POST %路径% %体% message_id$
 
 [函数:飞书]发送图片 会话 图片键
