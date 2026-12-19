@@ -2,70 +2,62 @@
 <div class="orb a"></div>
 <div class="orb b"></div>
 <div class="shell">
-  <div class="topbar">
-    <label class="nb-switch"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
-  </div>
-  <div class="board">
-    <div class="qr-entry">
-      <div class="qr-entry-text">
-        <div class="qr-entry-title">扫码一键创建飞书机器人</div>
-        <div class="qr-entry-desc">手机飞书扫码确认，自动创建应用并写入 APPID / 密钥，默认使用长连接</div>
-      </div>
-      <button id="qrOpen" class="nb-btn nb-btn-primary" type="button">扫码配置</button>
-    </div>
-    <div class="grid">
-      <div class="nb-field">
-        <label>接入方式</label>
-        <div class="ctrl">
-          <select id="mode" class="nb-select">
-            <option value="ws">WebSocket 长连接（默认）</option>
-            <option value="http">HTTP 回调</option>
-          </select>
-        </div>
-      </div>
-      <div class="nb-field">
-        <label>词库</label>
-        <div class="ctrl"><input id="dic" type="text" placeholder="private/bot/feishu"></div>
-      </div>
-      <div class="nb-field">
-        <label>访问路径</label>
-        <div class="ctrl"><input id="path" type="text" placeholder="feishu-bot（仅 HTTP 回调使用）"></div>
-      </div>
-      <div class="nb-field">
-        <label>APPID</label>
-        <div class="ctrl"><input id="appid" type="text" placeholder="cli_xxx"></div>
-      </div>
-      <div class="nb-field">
-        <label>密钥</label>
-        <div class="ctrl"><input id="secret" type="password" placeholder="xxx" autocomplete="off"></div>
-      </div>
-      <div class="nb-field">
-        <label>调试打印</label>
-        <div class="ctrl"><label class="nb-switch"><input id="debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div>
-      </div>
-    </div>
-    <div class="actions">
-      <button id="sandbox" class="nb-btn" type="button">沙箱测试</button>
-      <button id="save" class="nb-btn nb-btn-primary" type="button">保存配置</button>
+  <div class="head">
+    <div class="tools">
+      <button id="refresh" class="nb-btn" type="button">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+        刷新
+      </button>
+      <button id="add" class="nb-btn nb-btn-primary" type="button">添加</button>
     </div>
   </div>
+  <div id="list" class="list"></div>
 </div>
-<div id="qrMask" class="qr-mask">
-  <div class="qr-dialog">
-    <div class="qr-head">
-      <span class="qr-title">扫码一键配置飞书机器人</span>
-      <button id="qrClose" class="qr-close" type="button">×</button>
+<div id="mask" class="mask">
+  <div class="nb-dialog">
+    <h3 id="dlgTitle">编辑配置</h3>
+    <div id="modeTabs" class="dlg-tabs">
+      <button class="dtab active" type="button" data-mode="manual">手动填写</button>
+      <button class="dtab" type="button" data-mode="qr">扫码一键添加</button>
     </div>
-    <div class="qr-body">
+    <div id="manualPane">
+      <div class="sec-title">基础信息</div>
+      <div class="grid">
+        <div class="nb-field full"><label>备注名</label><input id="f_remark" type="text" placeholder="可选，留空时显示 APPID"></div>
+      </div>
+      <div class="sec-title">连接配置</div>
+      <div class="grid">
+        <div class="nb-field"><label>接入方式</label><div class="ctrl"><select id="f_mode" class="nb-select"><option value="ws">WebSocket 长连接（默认）</option><option value="http">HTTP 回调</option></select></div></div>
+        <div class="nb-field"><label>APPID</label><input id="f_appid" type="text" placeholder="cli_xxx"></div>
+        <div class="nb-field"><label>密钥</label><input id="f_secret" type="password" placeholder="xxx" autocomplete="off"></div>
+        <div class="nb-field"><label>词库</label><input id="f_dic" type="text" placeholder="private/bot/feishu"></div>
+        <div class="nb-field"><label>访问路径</label><input id="f_path" type="text" placeholder="feishu-bot（仅 HTTP 回调使用）"></div>
+      </div>
+      <div class="sec-title">高级设置</div>
+      <div class="grid">
+        <div class="nb-field full"><label>接口地址</label><input id="f_api" type="text" placeholder="https://open.feishu.cn/open-apis"></div>
+        <div class="nb-field"><label>加密密钥</label><input id="f_encrypt" type="text" placeholder="Encrypt Key（可选）"></div>
+        <div class="nb-field"><label>验证令牌</label><input id="f_verify" type="text" placeholder="Verification Token（可选）"></div>
+      </div>
+      <div class="sec-title">功能开关</div>
+      <div class="switches">
+        <div class="nb-field"><label>调试打印</label><div class="ctrl"><label class="nb-switch"><input id="f_debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div></div>
+      </div>
+    </div>
+    <div id="qrPane" class="qr-pane" style="display:none">
       <div class="qr-box">
         <canvas id="qrCanvas"></canvas>
-        <div id="qrPlaceholder" class="qr-placeholder">点击「获取二维码」开始扫码</div>
+        <div id="qrPlaceholder" class="qr-empty">点击「获取二维码」开始扫码</div>
       </div>
-      <div class="qr-side">
-        <div id="qrStatus" class="qr-status">使用手机飞书扫码并确认，确认后自动写入凭证并启用</div>
-        <button id="qrRefresh" class="nb-btn nb-btn-primary" type="button">获取二维码</button>
-        <div class="qr-hint">扫码创建的应用会自动配置机器人能力、消息权限与事件订阅，并默认使用 WebSocket 长连接接收事件。</div>
+      <div id="qrStatus" class="qr-status">使用手机飞书扫码并确认，确认后自动写入凭证并添加启用</div>
+      <div class="qr-actions">
+        <button id="qrRefresh" class="nb-btn nb-btn-small" type="button">获取二维码</button>
       </div>
+      <div class="qr-hint" style="font-size:12px;color:var(--nb-muted);line-height:1.6">扫码创建的应用会自动配置机器人能力、消息权限与事件订阅，并默认使用 WebSocket 长连接接收事件。</div>
+    </div>
+    <div class="nb-dialog-foot">
+      <button id="cancel" class="nb-btn" type="button">取消</button>
+      <button id="confirm" class="nb-btn nb-btn-primary" type="button">确定</button>
     </div>
   </div>
 </div>
@@ -76,10 +68,6 @@
   const api = nebula.apiPost
   const $ = (id) => document.getElementById(id)
   let toastTimer
-  let qrSeq = 0
-  let qrTimer = null
-  let qrOpen = false
-
   function toast(msg, isErr) {
     const el = $('toast')
     el.textContent = msg
@@ -88,63 +76,181 @@
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
   }
-
-  function currentForm() {
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  }
+  function titleOf(inst) { return inst.remark || inst.appid || `实例 ${inst.section}` }
+  function connText(inst) {
+    if (!inst.open) return '未启用'
+    if (inst.mode === 'http') return inst.connected ? '回调已启用' : '未上线'
+    return inst.connected ? '已连接' : '未连接'
+  }
+  function connClass(inst) {
+    if (!inst.open) return ''
+    if (inst.mode === 'http') return inst.connected ? 'on' : 'warn'
+    return inst.connected ? 'on' : 'warn'
+  }
+  function normalize(raw) {
+    const c = raw.config || raw || {}
     return {
-      open: $('open').checked,
-      mode: $('mode').value || 'ws',
-      dic: $('dic').value.trim(),
-      path: $('path').value.trim(),
-      appid: $('appid').value.trim(),
-      secret: $('secret').value,
-      debug: $('debug').checked,
+      section: raw.section,
+      open: Boolean(c.open),
+      mode: c.mode === 'http' ? 'http' : 'ws',
+      dic: c.dic || '',
+      path: c.path || '',
+      appid: c.appid || '',
+      secret: c.secret || '',
+      api: c.api || '',
+      encrypt: c.encrypt || '',
+      verify_token: c.verify_token || '',
+      debug: Boolean(c.debug),
+      remark: c.remark || '',
+      connected: Boolean(c.connected),
     }
   }
-
-  async function load() {
+  let instances = []
+  let loadFailed = false
+  let dialogMode = 'edit'
+  let editingSection = ''
+  let dialogOpen = false
+  let qrSeq = 0
+  let qrTimer = null
+  function render() {
+    const list = $('list')
+    if (loadFailed) {
+      list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg><span>配置加载失败，请检查后端服务是否正常运行</span></div>'
+      return
+    }
+    if (!instances.length) {
+      list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3.5"/><path d="M12 7V4.5M8.5 12.5h.01M15.5 12.5h.01M9.5 15.8h5"/></svg><span>还没有机器人呢~ 快去点击右上角「添加」吧！</span></div>'
+      return
+    }
+    list.innerHTML = instances.map((inst, idx) => {
+      const name = titleOf(inst)
+      const avatar = esc((name || '?').slice(0, 1))
+      const sub = inst.appid && inst.remark ? `<div class="inst-sub">${esc(inst.appid)}</div>` : ''
+      const delay = Math.min(idx, 10) * 45 + 60
+      return `<div class="inst ${inst.open ? '' : 'off'}" data-idx="${idx}" style="animation-delay:${delay}ms">
+        <div class="inst-head">
+          <div class="avatar">${avatar}</div>
+          <div class="inst-main">
+            <div class="inst-name" title="${esc(name)}">${esc(inst.section || name)}${inst.remark ? ' · ' + esc(inst.remark) : ''}</div>
+            ${sub}
+          </div>
+          <span class="status ${connClass(inst)}"><span class="dot"></span>${connText(inst)}</span>
+        </div>
+        <div class="ops">
+          <button class="nb-btn nb-btn-small" data-act="edit">编辑配置</button>
+          <button class="nb-btn nb-btn-small" data-act="sandbox">机器人测试</button>
+          <button class="nb-btn nb-btn-small nb-btn-danger" data-act="del">删除</button>
+          <label class="nb-switch"><input type="checkbox" data-act="open" ${inst.open ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+        </div>
+      </div>`
+    }).join('')
+  }
+  async function loadConfig() {
+    $('refresh').classList.add('loading')
     try {
-      const data = await api({ type: 'feishu_config_get' })
-      $('open').checked = Boolean(data.open)
-      $('mode').value = data.mode === 'http' ? 'http' : 'ws'
-      $('dic').value = data.dic || 'private/bot/feishu'
-      $('path').value = data.path || 'feishu-bot'
-      $('appid').value = data.appid || ''
-      $('secret').value = data.secret || ''
-      $('debug').checked = Boolean(data.debug)
+      const data = await api({ type: 'get_feishu_list' })
+      instances = (data.instances || []).map(normalize)
+      loadFailed = false
+      render()
     } catch (e) {
+      loadFailed = true
+      render()
       toast('获取飞书配置失败：' + (e?.message || e), true)
-    }
-  }
-
-  async function saveConfig(silent) {
-    const f = currentForm()
-    if (!f.appid) throw new Error('APPID 不能为空')
-    if (!f.secret) throw new Error('密钥不能为空')
-    const btn = $('save')
-    btn.disabled = true
-    try {
-      await api({ type: 'feishu_config_save', data: f })
-      if (!silent) toast('配置已保存')
-      else toast('扫码成功，已自动保存并启用')
     } finally {
-      btn.disabled = false
+      $('refresh').classList.remove('loading')
     }
   }
-
-  $('save').onclick = async () => {
+  async function refreshStatus() {
+    if (loadFailed || dialogOpen) return
     try {
-      await saveConfig(false)
+      const data = await api({ type: 'get_feishu_list' })
+      const bySection = {}
+      ;(data.instances || []).forEach((item) => { bySection[item.section] = item.config || {} })
+      let changed = false
+      instances.forEach((inst) => {
+        const c = bySection[inst.section]
+        if (c) {
+          const connected = Boolean(c.connected)
+          if (inst.connected !== connected) changed = true
+          inst.connected = connected
+        }
+      })
+      if (changed) render()
+    } catch (e) {}
+  }
+  async function saveInstance(inst, silent) {
+    if (loadFailed) return false
+    if (inst.open && !inst.appid) { toast('APPID 不能为空', true); return false }
+    if (inst.open && !inst.secret) { toast('密钥不能为空', true); return false }
+    const remark = (inst.remark || '').trim()
+    inst.remark = remark
+    if (remark && instances.some((i) => i !== inst && (i.remark || '').trim() === remark)) {
+      toast(`备注名 "${remark}" 已被使用`, true)
+      return false
+    }
+    try {
+      await api({
+        type: 'save_feishu',
+        data: {
+          section: inst.section,
+          config: {
+            open: inst.open, mode: inst.mode, dic: inst.dic, path: inst.path,
+            appid: inst.appid, secret: inst.secret, api: inst.api, encrypt: inst.encrypt,
+            verify_token: inst.verify_token, debug: inst.debug, remark: inst.remark,
+          },
+        },
+      })
+      if (!silent) toast(`${titleOf(inst)} 已保存`)
+      return true
     } catch (e) {
-      toast('保存配置失败：' + (e?.message || e), true)
+      if (!silent) toast('保存失败：' + (e?.message || e), true)
+      return false
     }
   }
-
-  $('sandbox').onclick = () => {
-    const dic = $('dic').value.trim()
-    if (!dic) return toast('请先填写词库路径', true)
-    if (nebula.openSandbox) nebula.openSandbox({ section: dic.replace(/^\/+|\/+$/g, '') || 'feishu', dic, bot_name: '飞书机器人' }, 'feishu')
+  async function onOpenChange(inst, checked) {
+    inst.open = checked
+    const ok = await saveInstance(inst, true)
+    if (!ok) {
+      inst.open = !checked
+      render()
+      return
+    }
+    if (!checked) inst.connected = false
+    render()
   }
-
+  function resetQrView() {
+    const canvas = $('qrCanvas')
+    canvas.style.display = 'none'
+    canvas.width = 1
+    canvas.height = 1
+    $('qrPlaceholder').style.display = ''
+    $('qrPlaceholder').textContent = '点击「获取二维码」开始扫码'
+    $('qrStatus').textContent = '使用手机飞书扫码并确认，确认后自动写入凭证并添加启用'
+    $('qrStatus').className = 'qr-status'
+    $('qrRefresh').textContent = '获取二维码'
+    $('qrRefresh').disabled = false
+  }
+  function stopQr(reset) {
+    qrSeq++
+    clearTimeout(qrTimer)
+    qrTimer = null
+    if (reset) resetQrView()
+  }
+  function qrFailed(msg) {
+    const canvas = $('qrCanvas')
+    canvas.style.display = 'none'
+    canvas.width = 1
+    canvas.height = 1
+    $('qrPlaceholder').style.display = ''
+    $('qrPlaceholder').textContent = '扫码暂不可用'
+    $('qrStatus').textContent = msg
+    $('qrStatus').className = 'qr-status err'
+    $('qrRefresh').textContent = '重新获取二维码'
+    $('qrRefresh').disabled = false
+  }
   function drawQr(matrix) {
     const rows = Array.isArray(matrix?.['模块']) ? matrix['模块'] : (Array.isArray(matrix?.modules) ? matrix.modules : [])
     const size = Number(matrix?.['大小'] ?? matrix?.size) || rows.length
@@ -165,40 +271,6 @@
       }
     }
   }
-
-  function resetQrView() {
-    const canvas = $('qrCanvas')
-    canvas.style.display = 'none'
-    canvas.width = 1
-    canvas.height = 1
-    $('qrPlaceholder').style.display = ''
-    $('qrPlaceholder').textContent = '点击「获取二维码」开始扫码'
-    $('qrStatus').textContent = '使用手机飞书扫码并确认，确认后自动写入凭证并启用'
-    $('qrStatus').className = 'qr-status'
-    $('qrRefresh').textContent = '获取二维码'
-    $('qrRefresh').disabled = false
-  }
-
-  function stopQr(reset) {
-    qrSeq++
-    clearTimeout(qrTimer)
-    qrTimer = null
-    if (reset) resetQrView()
-  }
-
-  function qrFailed(msg) {
-    const canvas = $('qrCanvas')
-    canvas.style.display = 'none'
-    canvas.width = 1
-    canvas.height = 1
-    $('qrPlaceholder').style.display = ''
-    $('qrPlaceholder').textContent = '扫码暂不可用'
-    $('qrStatus').textContent = msg
-    $('qrStatus').className = 'qr-status err'
-    $('qrRefresh').textContent = '重新获取二维码'
-    $('qrRefresh').disabled = false
-  }
-
   async function startQr() {
     stopQr(false)
     const seq = qrSeq
@@ -214,7 +286,7 @@
     $('qrRefresh').disabled = true
     try {
       const data = await api({ type: 'feishu_qr_create' })
-      if (seq !== qrSeq || !qrOpen) return
+      if (seq !== qrSeq || !dialogOpen) return
       const deviceCode = data?.device_code
       if (!deviceCode || !data?.matrix) throw new Error('二维码数据不完整')
       drawQr(data.matrix)
@@ -235,14 +307,13 @@
       toast('获取二维码失败：' + (e?.message || e), true)
     }
   }
-
   function scheduleQrPoll(seq, deviceCode, interval) {
     clearTimeout(qrTimer)
     qrTimer = setTimeout(async () => {
-      if (seq !== qrSeq || !qrOpen) return
+      if (seq !== qrSeq || !dialogOpen) return
       try {
         const data = await api({ type: 'feishu_qr_poll', data: { device_code: deviceCode } }, { noRetry: true })
-        if (seq !== qrSeq || !qrOpen) return
+        if (seq !== qrSeq || !dialogOpen) return
         if (data?.state === 'created') {
           const appid = String(data.appid || '')
           const secret = String(data.secret || '')
@@ -251,18 +322,21 @@
             qrFailed('扫码成功但未返回完整凭证，请重试')
             return
           }
-          $('appid').value = appid
-          $('secret').value = secret
-          $('mode').value = 'ws'
-          $('open').checked = true
-          $('qrStatus').textContent = '绑定成功，正在保存并启用…'
+          $('f_appid').value = appid
+          $('f_secret').value = secret
+          $('f_mode').value = 'ws'
+          $('qrCanvas').style.display = 'none'
+          $('qrPlaceholder').style.display = ''
+          $('qrPlaceholder').textContent = '扫描成功'
+          $('qrStatus').textContent = '绑定成功，正在添加机器人…'
           $('qrStatus').className = 'qr-status ok'
           $('qrRefresh').disabled = true
           try {
-            await saveConfig(true)
-            closeQr()
+            await createInstance(readDialog(), '已扫码添加并自动启用', true)
+            closeDialog()
           } catch (e) {
-            qrFailed('保存配置失败：' + (e?.message || e))
+            stopQr(false)
+            qrFailed('添加实例失败：' + (e?.message || e))
           }
         } else if (data?.state === 'expired') {
           stopQr(false)
@@ -283,24 +357,158 @@
       }
     }, interval)
   }
-
-  function openQr() {
-    qrOpen = true
-    $('qrMask').style.display = 'flex'
-    startQr()
+  function setDialogPane(mode) {
+    document.querySelectorAll('.dtab').forEach((t) => t.classList.toggle('active', t.dataset.mode === mode))
+    $('manualPane').style.display = mode === 'manual' ? '' : 'none'
+    $('qrPane').style.display = mode === 'qr' ? '' : 'none'
+    $('confirm').style.display = mode === 'manual' ? '' : 'none'
+    if (mode === 'qr') startQr()
+    else stopQr(true)
   }
-
-  function closeQr() {
-    qrOpen = false
+  function openDialog(mode, inst) {
+    dialogMode = mode
+    dialogOpen = true
+    editingSection = inst ? inst.section : ''
     stopQr(true)
-    $('qrMask').style.display = 'none'
+    $('dlgTitle').textContent = mode === 'add' ? '添加飞书机器人' : `编辑配置 - ${inst ? titleOf(inst) : ''}`
+    const f = inst || { mode: 'ws', dic: '', path: '', appid: '', secret: '', api: '', encrypt: '', verify_token: '', debug: false, remark: '' }
+    $('f_remark').value = f.remark || ''
+    $('f_mode').value = f.mode === 'http' ? 'http' : 'ws'
+    $('f_appid').value = f.appid || ''
+    $('f_secret').value = f.secret || ''
+    $('f_dic').value = f.dic || ''
+    $('f_path').value = f.path || ''
+    $('f_api').value = f.api || ''
+    $('f_encrypt').value = f.encrypt || ''
+    $('f_verify').value = f.verify_token || ''
+    $('f_debug').checked = Boolean(f.debug)
+    const isAdd = mode === 'add'
+    $('modeTabs').classList.toggle('show', isAdd)
+    document.querySelectorAll('.dtab').forEach((t) => t.classList.toggle('active', t.dataset.mode === 'manual'))
+    $('manualPane').style.display = ''
+    $('qrPane').style.display = 'none'
+    $('confirm').style.display = ''
+    $('mask').classList.add('show')
   }
-
-  $('qrOpen').onclick = openQr
-  $('qrRefresh').onclick = startQr
-  $('qrClose').onclick = closeQr
-  $('qrMask').onclick = (e) => { if (e.target === $('qrMask')) closeQr() }
-
-  await load()
+  function closeDialog() {
+    dialogOpen = false
+    stopQr(true)
+    $('mask').classList.remove('show')
+  }
+  function readDialog() {
+    return {
+      remark: $('f_remark').value.trim(),
+      mode: $('f_mode').value === 'http' ? 'http' : 'ws',
+      appid: $('f_appid').value,
+      secret: $('f_secret').value,
+      dic: $('f_dic').value.trim(),
+      path: $('f_path').value.trim(),
+      api: $('f_api').value.trim(),
+      encrypt: $('f_encrypt').value,
+      verify_token: $('f_verify').value,
+      debug: $('f_debug').checked,
+    }
+  }
+  async function createInstance(f, okMsg, open = false) {
+    if (f.remark && instances.some((i) => (i.remark || '').trim() === f.remark)) {
+      throw new Error(`备注名 "${f.remark}" 已被使用`)
+    }
+    const data = await api({ type: 'add_feishu' })
+    const section = data.section
+    await api({
+      type: 'save_feishu',
+      data: {
+        section,
+        config: {
+          open, mode: f.mode, dic: f.dic || `private/bot/feishu${section === '飞书' ? '' : section.replace(/^飞书/, '')}`,
+          path: f.path || `feishu-bot${section === '飞书' ? '' : section.replace(/^飞书/, '')}`,
+          appid: f.appid, secret: f.secret, api: f.api, encrypt: f.encrypt,
+          verify_token: f.verify_token, debug: f.debug, remark: f.remark,
+        },
+      },
+    })
+    instances.push(normalize({ section, config: { open, ...f, connected: false } }))
+    render()
+    toast(okMsg || '新实例已添加')
+  }
+  async function confirmDialog() {
+    const f = readDialog()
+    if (f.remark && instances.some((i) => (dialogMode === 'add' || i.section !== editingSection) && (i.remark || '').trim() === f.remark)) {
+      toast(`备注名 "${f.remark}" 已被使用`, true)
+      return
+    }
+    const btn = $('confirm')
+    btn.disabled = true
+    try {
+      if (dialogMode === 'add') {
+        await createInstance(f, '新实例已添加')
+      } else {
+        const inst = instances.find((x) => x.section === editingSection)
+        if (!inst) return closeDialog()
+        Object.assign(inst, f)
+        const ok = await saveInstance(inst, false)
+        if (!ok) return
+        if (!inst.open) inst.connected = false
+        render()
+      }
+      closeDialog()
+    } catch (e) {
+      toast((dialogMode === 'add' ? '添加实例失败：' : '保存失败：') + (e?.message || e), true)
+    } finally {
+      btn.disabled = false
+    }
+  }
+  $('list').onclick = async (ev) => {
+    const card = ev.target.closest('.inst')
+    if (!card) return
+    const idx = Number(card.dataset.idx)
+    const inst = instances[idx]
+    const act = ev.target.dataset.act
+    if (act === 'edit') openDialog('edit', inst)
+    else if (act === 'sandbox') {
+      const dic = (inst.dic || '').trim()
+      if (!dic) return toast('请先填写词库路径', true)
+      if (nebula.openSandbox) nebula.openSandbox({ section: inst.section, dic, bot_name: inst.remark || '', remark: inst.remark || '', appid: inst.appid || '' }, 'feishu')
+    } else if (act === 'del') {
+      if (!confirm(`确定删除「${titleOf(inst)}」？`)) return
+      try {
+        await api({ type: 'del_feishu', data: { section: inst.section } })
+        instances.splice(idx, 1)
+        render()
+        toast('已删除')
+        if (!instances.length) loadConfig()
+      } catch (e) {
+        toast('删除失败：' + (e?.message || e), true)
+      }
+    }
+  }
+  $('list').onchange = (ev) => {
+    if (ev.target.dataset.act !== 'open') return
+    const card = ev.target.closest('.inst')
+    if (!card) return
+    const inst = instances[Number(card.dataset.idx)]
+    onOpenChange(inst, ev.target.checked)
+  }
+  $('add').onclick = () => {
+    let max = 0
+    instances.forEach((inst) => {
+      const m = /^飞书(\d*)$/.exec(inst.section || '')
+      if (!m) return
+      const n = m[1] ? Number(m[1]) : 1
+      if (n > max) max = n
+    })
+    const suffix = max + 1 === 1 ? '' : String(max + 1)
+    openDialog('add', { mode: 'ws', dic: `private/bot/feishu${suffix}`, path: `feishu-bot${suffix}` })
+  }
+  document.querySelectorAll('.dtab').forEach((tab) => {
+    tab.onclick = () => setDialogPane(tab.dataset.mode)
+  })
+  $('refresh').onclick = () => loadConfig()
+  $('qrRefresh').onclick = () => startQr()
+  $('cancel').onclick = closeDialog
+  $('confirm').onclick = confirmDialog
+  $('mask').onclick = (ev) => { if (ev.target === $('mask')) closeDialog() }
+  await loadConfig()
+  setInterval(refreshStatus, 5000)
 })()
 </script>
