@@ -1,0 +1,49 @@
+$引入 @/长连接$
+
+[测试]心跳帧与官方编码一致
+帧:$帧编码心跳 7$
+hex:$编码 十六进制 %帧%$
+$断言 相等 %hex% 08001000180720002a0c0a0474797065120470696e67$
+
+[测试]帧读测试
+tA:$帧写文本 1 type$
+tRd:new $帧读 %tA%$
+tTag:$tRd.读变长$
+tLen:$tRd.读变长$
+tStr:$tRd.读字节 %tLen%$
+tTxt:$字节转文本 %tStr%$
+$断言 相等 %tTag% 10$
+$断言 相等 %tLen% 4$
+$断言 相等 %tTxt% type$
+
+[测试]帧解头测试
+tA:$帧写文本 1 type$
+tB:$帧写文本 2 event$
+tC:$帧写文本 1 message_id$
+tD:$帧写文本 2 m1$
+tBuf:$字节拼接 %tA% %tB% %tC% %tD%$
+tHdr:$帧解头 %tBuf%$
+$断言 相等 %tHdr.type% event$
+$断言 相等 %tHdr.message_id% m1$
+
+[测试]帧编码解码往返
+tH:@{}
+tH.type::event
+tH.message_id::m1
+tB:$文本转字节 hello$
+tFrame:$帧编码 12 34 5 1 %tH% event event %tB%$
+tDec:$帧解码 %tFrame%$
+$断言 相等 %tDec.序号% 12$
+$断言 相等 %tDec.服务% 5$
+$断言 相等 %tDec.方法% 1$
+$断言 相等 %tDec.头.message_id% m1$
+$断言 相等 %tDec.负载% aGVsbG8=$
+
+[测试]合并头测试
+t1:@{}
+t1.type::event
+t2:@{}
+t2.message_id::m1
+tM:$帧合并头 %t1% %t2%$
+$断言 相等 %tM.type% event$
+$断言 相等 %tM.message_id% m1$

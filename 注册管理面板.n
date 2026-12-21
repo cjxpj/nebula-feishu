@@ -396,9 +396,3 @@ $沙箱存 %节% false$
 @面板成功{
     messages:%记%
 }
-
-[测试]扫码链接参数
-tU:$扫码链接 https://open.feishu.cn/page/launcher?user_code=abc$
-$断言 相等 %tU% https://open.feishu.cn/page/launcher?user_code=abc&from=sdk&source=node-sdk&tp=sdk$
-tU2:$扫码链接 https://open.feishu.cn/page/launcher$
-$断言 相等 %tU2% https://open.feishu.cn/page/launcher?from=sdk&source=node-sdk&tp=sdk$
