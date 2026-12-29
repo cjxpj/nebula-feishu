@@ -2,17 +2,17 @@
 // 面板成功响应：status=ok，可按需带 kind / messages 字段。
 [JSON]面板成功
 status=文本:ok
-kind=?
-messages=?
+kind?
+messages?
 
 // 面板错误响应：status=error，error 为错误文本。
 [JSON]面板错误
 status=文本:error
-error=?
+error?
 
 // 鉴权请求头：只带 Authorization 的请求头（GET / 下载 / multipart 上传）。
 [JSON]鉴权头
-Authorization=?
+Authorization?
 
 // 沙箱记录项：面板沙箱捕获的一条文本输出。
 [JSON]沙箱记录项
@@ -22,7 +22,7 @@ msg_id:0
 
 // 面板状态项：`feishu_status` 返回的单个账号配置与运行期统计。
 [JSON]飞书状态项
-section=?
+section?
 open:false
 mode=文本:ws
 path=文本:
@@ -45,18 +45,18 @@ instances=[]
 
 // 扫码任务：返回给面板的二维码数据。
 [JSON]飞书扫码任务
-device_code=?
-url=?
+device_code?
+url?
 interval:5000
 expire_in:600
-matrix=?
+matrix?
 
 // 扫码结果：pending / expired / denied / created。
 [JSON]飞书扫码结果
-state=?
-appid=?
-secret=?
-error=?
+state?
+appid?
+secret?
+error?
 
 // 兜底初始化：直接引入接口子包（未引入库入口）时补建模块状态，已存在不覆盖。
 [函数]库初始化::飞书机器人
